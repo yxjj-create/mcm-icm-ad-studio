@@ -2,7 +2,7 @@
 
 面向 **MCM Problem A（连续型）** 与 **ICM Problem D（运筹与网络科学）** 的美赛 Agent Skill，聚焦从赛题拆解、子领域建模架构、数据与守恒校验、三层反模板灵敏度分析、真实数据视觉选型、科研绘图、克制期刊风 LaTeX 排版到 PDF 前端与局部放大视觉 QA 的全流程规范。
 
-> **说明**：本目录为待审发布副本，仅包含 Skill 本体文件（不含比赛论文、原始数据、其他 Skill 源码或临时产物）。尚未选定或附带许可证，公开发布前请自行补充授权决定。
+> **说明**：本仓库仅包含 Skill 本体文件（不含比赛论文、原始数据、其他 Skill 源码或临时产物）。尚未选定或附带许可证。
 
 ---
 
@@ -111,10 +111,10 @@ python ./scripts/crop_visual_qa.py <solution.pdf> --out qa_magnifier.png
 - **`mathodology-award-gates`（可选外部 Skill）**：负责阶段门禁、Handoff 契约与三席盲审。`scripts/plot_theme_kit.py` 运行时会尝试从 `~/.gemini/config/skills/mathodology-award-gates/scripts` 动态导入 `figqa.py` 进行图像碰撞检测；若未安装，则打印提示并跳过该检测，不影响正常导出。
 - **`paper-polisher`（可选外部 Skill）**：负责完稿后的英文润色、Hedging 校准、夸大表述检查与符号表核对。
 - **`scientific-literature` 插件（可选外部插件）**：负责文献检索与引用真实性核验。
-- **来源/改编署名**：`scripts/make_lookbook_grid.py` 及 `references/frontend-aesthetics-and-deai.md` 中部分工程化设计模式（如真实资产 Lookbook 对比图板与去 AI 腔检查思路）改编自 `academic-poster-studio`；语义色板规范注明参考了 Nature 风格兼容配色原则与 `mathodology-award-gates/nature-figure-guide.md`。公开发布前请自行核对上游项目的许可条款并完成相应署名或调整。
+- **来源/改编署名**：`scripts/make_lookbook_grid.py` 及 `references/frontend-aesthetics-and-deai.md` 中部分工程化设计模式（如真实资产 Lookbook 对比图板与去 AI 腔检查思路）改编自 `academic-poster-studio`；语义色板规范注明参考了 Nature 风格兼容配色原则与 `mathodology-award-gates/nature-figure-guide.md`。上游项目的许可条款与适用署名事项仍需核实。
 
 ---
 
 ## 许可状态
 
-本目录为待审副本，**暂未附带 `LICENSE` 文件，也未在 `SKILL.md` 中指定许可证**。
+本仓库**暂未附带 `LICENSE` 文件，也未在 `SKILL.md` 中指定许可证**。
