@@ -1,0 +1,120 @@
+% ============================================================================
+% o_prize_preamble.tex -- Restrained Journal-Craft LaTeX Preamble for MCM/ICM
+% Based on empirical audit of 78 2024-2025 Outstanding Winner papers:
+%   - Single-column, 12pt serif (Palatino or NewTX), 1.0 in margins
+%   - 80-86% whitespace, pure black body text, 0.5-3% chromatic accent
+%   - Optional single-color subtle Page-1 rule/tint (toggle \useaccenttrue)
+% Works cleanly with pdflatex (Overleaf / TeX Live / MiKTeX).
+% ============================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+% --- User Switches ---
+\newif\ifusepalatino    \usepalatinotrue     % true: Palatino (mathpazo); false: Times (newtx)
+\newif\ifuseheaderstrip \useheaderstriptrue  % true: subtle Page-1 accent rule; false: pure MAA minimal
+\newcommand{\TeamID}{XXXXXXX}
+\newcommand{\ProblemChosen}{D}
+\newcommand{\ContestYear}{2026}
+
+% --- Domain Accent Palette (pick ONE domain block, uncomment as needed) ---
+\usepackage{xcolor}
+% D2 Urban GIS (Sage + Steel):
+\definecolor{themePrimary}{HTML}{2B5B84}
+\definecolor{themeSecondary}{HTML}{3D7A6E}
+\definecolor{themeTint}{HTML}{EBF1EE}
+% A1 Physics/Eng: primary=#1B3B5C, secondary=#3C7A9E, tint=#E9F0F6
+% A2 Ecology:     primary=#3A6C8C, secondary=#4E8A6E, tint=#EDF4EE
+% D1 Control/OR:  primary=#1E3A5F, secondary=#2F828F, tint=#E8F1F3
+% D3 AbstractNet: primary=#356793, secondary=#5B8FA8, tint=#EEF1F5
+\definecolor{inkDark}{HTML}{1E242B}
+\definecolor{ruleGray}{HTML}{C6CED6}
+
+% --- Page Geometry (1 in margins -> ~82-85% natural whitespace) ---
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=14pt,footskip=22pt]{geometry}
+
+% --- Font Pairing (95% of audited O-prize papers use 12pt serif) ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\ifusepalatino
+  \usepackage{mathpazo}
+  \linespread{1.05}
+\else
+  \usepackage{newtxtext,newtxmath}
+\fi
+\usepackage[scaled=0.92]{helvet}   % Clean sans-serif for optional table/caption accents
+\usepackage{microtype}             % Subtle optical margin/kerning polish
+
+% --- Core Math, Tables, Figures, Algorithms ---
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{booktabs}              % Three-line journal tables (NO vertical lines!)
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\SetKwInput{KwInput}{Input}
+\SetKwInput{KwOutput}{Output}
+\DontPrintSemicolon
+
+% --- Captions (self-contained, crisp, slightly smaller than body) ---
+\usepackage[font=small,labelfont={bf,color=themePrimary},labelsep=colon,skip=6pt]{caption}
+
+% --- Restrained Section Headings (keep body pure black!) ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\color{inkDark}}{\color{themePrimary}\thesection}{0.8em}{}
+  [\ifuseheaderstrip\vspace{-4pt}{\color{ruleGray}\titlerule[0.7pt]}\fi]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{inkDark}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\itshape\color{inkDark}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+
+% --- Running Header & Footer (COMAP standard) ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{inkDark}Team \# \TeamID}
+\fancyhead[R]{\small\color{inkDark}Page \thepage\ of 25}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Optional Subtle Callout / Memo Box (avoid boxing regular body text!) ---
+\usepackage[most]{tcolorbox}
+\newtcolorbox{summaryTitleBox}{
+  enhanced,
+  colback=themeTint!65!white,
+  colframe=themePrimary,
+  boxrule=0pt,
+  leftrule=3.5pt,
+  arc=1pt,
+  top=8pt, bottom=8pt, left=12pt, right=12pt
+}
+
+% --- Hyperlinks (restrained deep primary color, clickable PDF refs) ---
+\usepackage[
+  colorlinks=true,
+  linkcolor=themePrimary,
+  citecolor=themeSecondary,
+  urlcolor=themePrimary,
+  pdfauthor={},   % Keep EMPTY for COMAP anonymity!
+  pdftitle={},
+  pdfsubject={}
+]{hyperref}
+
+% --- Handy Macros ---
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\whereblock}[1]{\par\smallskip\noindent\textit{where }#1\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}

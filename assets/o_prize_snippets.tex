@@ -1,0 +1,175 @@
+% ============================================================================
+% o_prize_snippets.tex -- Copy-Paste Structural Components for MCM/ICM A & D
+% Pair with o_prize_preamble.tex.
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% 1. SUMMARY SHEET (Page 1, 410-520 words, 8-12 numeric anchors, optional refs)
+% ----------------------------------------------------------------------------
+\thispagestyle{empty}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+  \textbf{\small Problem Chosen} & \textbf{\small \ContestYear\ MCM/ICM} & \textbf{\small Team Control Number} \\
+  {\Large\bfseries\color{themePrimary}\ProblemChosen} & \textbf{\small Summary Sheet} & {\Large\bfseries\color{themePrimary}\TeamID}
+\end{tabularx}
+
+\vspace{6pt}
+\ifuseheaderstrip
+  \begin{summaryTitleBox}
+    \centering\Large\bfseries\color{inkDark}
+    Bridging the Gap: Dynamic Network Modeling for Equitable Mobility
+  \end{summaryTitleBox}
+\else
+  \hrule height 0.8pt
+  \vspace{8pt}
+  \begin{center}
+    {\Large\bfseries Bridging the Gap: Dynamic Network Modeling for Equitable Mobility}
+  \end{center}
+  \vspace{2pt}
+  \hrule height 0.5pt
+\fi
+
+\vspace{8pt}
+% Paragraph 1: Tension + Unified Framework + Coined Model Acronym (55-70 words)
+Replace with crisp problem tension and overview naming your integrated framework
+(e.g., \textbf{Gini-Aware Transit Optimization (GATO)}).
+
+% Paragraphs 2..N: Task 1..N (70-95 words each, exact metric + CI + Figure anchor)
+\textbf{For Task 1 (Baseline Network Impact):} State method, physical/data fit,
+exact headline result (e.g., \textbf{+18.4\%} peak corridor delay, 95\% CI
+[15.2\%, 21.7\%]), and anchor \textit{(see Figure~\ref{fig:impact}, Table~\ref{tab:bench})}.
+
+% Wrap paragraph: Directional sensitivity + Crisis test + Memo summary (55-75 words)
+\textbf{Sensitivity and Decision Guidance:} State clearly what the model is
+\textit{robust to} vs.\ \textit{critically sensitive to}, plus one crisis
+stress-test finding and the staged recommendation delivered in our Memorandum.
+
+% Optional 1-sentence memorable punchline (12-20 words)
+\medskip
+\noindent\textbf{Keywords:} network flow; equity optimization; sensitivity analysis; GIS routing; policy memo.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+
+% ----------------------------------------------------------------------------
+% 2. PAIRED ASSUMPTIONS & JUSTIFICATIONS (Always paired, never bare wishes!)
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.4em,itemsep=5pt]
+  \item \textbf{Assumption 1 (Short, testable statement).}
+    Describe exactly what is simplified or bounded. \\
+    \textbf{Justification:} Cite real physics, literature, or data evidence
+    explaining why this simplification preserves the main conclusions and where
+    it would break.
+\end{itemize}
+
+
+% ----------------------------------------------------------------------------
+% 3. DUAL-HEADER THREE-LINE BENCHMARK TABLE (Bold Best Values + Arrow Key)
+% ----------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \caption{Model benchmark comparison across validation scenarios. Best value in
+    each column is \textbf{bolded}; arrows indicate desirable direction.}
+  \label{tab:bench}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \multirow{2}{*}{\textbf{Model Family}} &
+      \multicolumn{2}{c}{\textbf{Accuracy}} &
+      \multicolumn{2}{c}{\textbf{Decision Quality}} \\
+    \cmidrule(lr){2-3} \cmidrule(l){4-5}
+    & RMSE ($\downarrow$) & $R^2$ ($\uparrow$) & Equity $\Delta$Gini ($\downarrow$) & Constraint Viol.\ ($\downarrow$) \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Baseline / Alternative Models}} \\
+    Static Shortest Path      & 0.241 & 0.61 & $+0.02$ & 14 \\
+    Unconstrained Black-Box   & 0.118 & 0.79 & $-0.01$ & 6  \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Proposed Framework}} \\
+    \textbf{Coupled Model (Ours)} & \textbf{0.082} & \textbf{0.87} & \textbf{$-$0.08} & \textbf{0} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+% ----------------------------------------------------------------------------
+% 4. SIDE-BY-SIDE CONTROL / BEFORE-AFTER WRAPFIGURE OR SUBFIGURE
+% ----------------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel_a.pdf}
+    \caption{Constant baseline regime}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel_b.pdf}
+    \caption{Adaptive proposed regime}
+  \end{subfigure}
+  \caption{\textbf{Short bold takeaway title.} Solid lines show mean trajectories;
+    shaded bands indicate 95\% Monte Carlo intervals. Adaptive control cuts peak
+    violation by 34.2\% under the shock event (dashed line).}
+  \label{fig:compare}
+\end{figure}
+
+
+% ----------------------------------------------------------------------------
+% 5. CLEAN ALGORITHM PSEUDOCODE BOX (algorithm2e)
+% ----------------------------------------------------------------------------
+\begin{algorithm}[htbp]
+  \caption{Two-Stage Iterative Control / Optimization Procedure}
+  \label{alg:twostage}
+  \KwInput{Graph $G=(V,E)$, supply forecast $\hat{\vect{s}}_{1:T}$, constraints $\mathcal{C}$}
+  \KwOutput{Schedule $\vect{u}^*_{1:T}$ and stakeholder utility vector $\vect{J}^*$}
+  Initialize feasible baseline $\vect{u}^{(0)} \in \mathcal{C}$\;
+  \For{$k \leftarrow 1$ \KwTo $K_{\max}$}{
+    Solve macro-scale target plan subject to mass conservation\;
+    Solve micro-scale tracking step with ramping penalty\;
+    \If{$\|\vect{u}^{(k)} - \vect{u}^{(k-1)}\|_\infty < \varepsilon$}{
+      \textbf{break}\;
+    }
+  }
+  Verify $|\Delta S - (\text{In} - \text{Out})| < 10^{-6}$ for all $t$\;
+\end{algorithm}
+
+
+% ----------------------------------------------------------------------------
+% 6. EXECUTIVE NON-TECHNICAL MEMORANDUM (Within 25-page body limit!)
+% ----------------------------------------------------------------------------
+\clearpage
+\section*{Memorandum}
+\addcontentsline{toc}{section}{Memorandum}
+\noindent
+\begin{tabular}{@{}ll@{}}
+  \textbf{TO:}      & Decision-Maker / Agency Title (e.g., Mayor of Baltimore) \\
+  \textbf{FROM:}    & Modeling Team \#\TeamID \\
+  \textbf{DATE:}    & \ContestYear \\
+  \textbf{SUBJECT:} & Plain-Language Actionable Title (Zero Jargon!) \\
+\end{tabular}
+\par\vspace{4pt}{\color{themePrimary}\hrule height 1.2pt}\vspace{8pt}
+% Keep prose jargon-free, zero raw equations, include 1 executive 3-second chart
+% or 3-5 row action table (Action | Location/Gate | Cost Tier | Impact | Phase).
+
+
+% ----------------------------------------------------------------------------
+% 7. POST-PAGE-25 DUAL-ZONE: REFERENCES & REPORT ON USE OF AI
+% (Verify current-year COMAP page-limit exclusion rules before submitting!)
+% ----------------------------------------------------------------------------
+\clearpage
+\fancyhead[R]{\small\color{inkDark}Page \thepage} % Optional: drop "of 25" post-body
+\begin{thebibliography}{99}
+  \bibitem{ref1} Author, A. (Year). Verified title. \textit{Journal}, vol(issue), pages. DOI.
+\end{thebibliography}
+
+\clearpage
+\section*{Report on Use of AI}
+% Disclose EVERY AI/LLM/CV tool used: Name & version, exact purpose, query summary,
+% and how your team manually verified all equations, code, citations, and data.
+\begin{enumerate}[leftmargin=1.5em,itemsep=6pt]
+  \item \textbf{Tool / Model Name (Version, Date):} \\
+    \textbf{Purpose:} e.g., Code debugging / Matplotlib styling / English proofreading. \\
+    \textbf{Representative Query:} \textit{``...''} \\
+    \textbf{Verification:} Describe manual checks performed by the team.
+\end{enumerate}
